@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: spring-ai-learning
+  profiles:
+    active: ollama
+
+server:
+  port: 8080
+
+---
+# Default profile: Ollama (free, runs locally - no API key needed)
+# Install Ollama: https://ollama.com  then run: ollama pull llama3.2
+spring:
+  config:
+    activate:
+      on-profile: ollama
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.2
+          temperature: 0.7
+      embedding:
+        options:
+          model: nomic-embed-text
+
+---
+# OpenAI profile (requires API key)
+# Run with: export OPENAI_API_KEY=sk-... && mvn spring-boot:run -Dspring-boot.run.profiles=openai
+spring:
+  config:
+    activate:
+      on-profile: openai
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+          temperature: 0.7
+      embedding:
+        options:
+          model: text-embedding-3-small
